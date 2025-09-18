@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>أرسل موقعك</title>
+</head>
+<body>
+  <h2>اضغط الزر لإرسال موقعك</h2>
+  <button onclick="getLocation()">أرسل موقعي</button>
+
+  <p id="msg"></p>
+
+  <script>
+  function getLocation() {
+    const msg = document.getElementById('msg');
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          // يفتح Google Maps مباشرة بالإحداثيات
+          window.location.href = `https://maps.google.com/?q=${lat},${lon}`;
+        },
+        function(error) {
+          msg.innerHTML = 'لم يتم الحصول على الموقع: ' + error.message;
+        }
+      );
+    } else {
+      msg.innerHTML = 'المتصفح لا يدعم تحديد الموقع';
+    }
+  }
+  </script>
+</body>
+</html>
